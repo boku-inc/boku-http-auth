@@ -118,9 +118,11 @@ public class Example_ServletServer {
                 authContext = this.authorizationContextProvider.get();
             } catch (AuthorizationException ex) {
                 error(ex.getMessage());
+                // Keep the reason out of the response: a different message per failure would let a caller tell which
+                // partner IDs and key IDs exist.
                 httpResponse.setStatus(HttpStatus.UNAUTHORIZED_401);
                 httpResponse.setContentType("text/plain; charset=utf8");
-                httpResponse.getOutputStream().println("401 Unauthorized: " + ex.getMessage());
+                httpResponse.getOutputStream().println("401 Unauthorized");
                 return;
             }
             // NOTE: In production, you may need to check the partner ID is correct here, e.g. with authContext.assertValidForPartner(...)

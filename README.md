@@ -169,7 +169,10 @@ The server library has two main pieces:
    item.
  - `com.boku.auth.http.server.AuthorizationContextProvider`: This class is used to get the authentication status of the
    current request. If the request does not have a valid signature, it will throw an `AuthorizationException`, which
-   you should catch and turn into an appropriate response.
+   you should catch and turn into an appropriate response. Log the exception message, but don't return it to the
+   caller: the message differs by failure reason (for example unknown partner ID or key ID versus bad signature), so
+   returning it would let a caller discover which partner IDs and key IDs exist. Return the same `401 Unauthorized`
+   response for every `AuthorizationException`.
 
 To help you wire the various server pieces together, the class `ServerAuthorizationComponentsFactory` is provided.
 
